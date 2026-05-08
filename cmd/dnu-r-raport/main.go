@@ -13,7 +13,6 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"net/http"
 	"os"
 	"sync"
 	"time"
@@ -84,7 +83,7 @@ func run(ctx context.Context, logger *log.Logger, apiKey, baseURL string, year i
 	}()
 	go func() {
 		defer wg.Done()
-		costs, costsErr = dnureport.FetchCostTransactions(ctx, http.DefaultClient, baseURL, apiKey, year, logger)
+		costs, costsErr = dnureport.FetchCostTransactions(ctx, infaktClient.CostInvoices, year, logger)
 	}()
 	wg.Wait()
 
