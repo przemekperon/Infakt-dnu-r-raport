@@ -1,0 +1,21 @@
+# Binaries
+/dnu-r-raport
+/cmd/dnu-r-raport/dnu-r-raport
+*.exe
+
+# Test artifacts
+coverage.out
+*.out
+
+# Local config / secrets
+.env
+.env.local
+*.local
+
+# Generated reports
+report-*.txt
+
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/

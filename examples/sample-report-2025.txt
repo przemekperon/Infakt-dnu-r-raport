@@ -1,0 +1,29 @@
+# DNU-R draft report for 2025
+# Generated: 2026-05-08T14:32:00Z
+# NOTE: the "service_code" column must be filled in manually.
+# Service codes (annex 1, part A of the DNU-R guidance — Polish wording preserved):
+#   150 — Usługi uszlachetniania
+#   160 — Usługi napraw i konserwacji, gdzie indziej niesklasyfikowane
+#   270 — Opłaty za korzystanie z własności intelektualnej — franczyzy i znaki towarowe
+#   273 — Opłaty za korzystanie z własności intelektualnej — programy komputerowe (licencje)
+#   275 — Usługi telekomunikacyjne
+#   276 — Usługi w zakresie programowania komputerowego
+#   277 — Usługi konsultacyjne i wdrożeniowe IT
+#   278 — Usługi przetwarzania danych i hostingu
+#   279 — Pozostałe usługi informatyczne
+#   285 — Usługi doradztwa biznesowego i zarządzania
+#   287 — Usługi reklamowe i badania rynku
+#   891D — Pozostałe usługi finansowe
+#   (... the full annex-1 part-A list is inlined into every generated report)
+#
+# Row format: service_code;country_code;amount_pln;processing_share;# counterparty (VAT-ID) — invoice_count, currencies: ...
+
+## Dział 1 — Usługi dostarczone nierezydentom (services delivered to non-residents)
+???;DE;128450;;# Acme GmbH (DE123456789) — 4 invoices, currencies: EUR
+???;NL;42180;;# Beta Holding B.V. (NL987654321B01) — 2 invoices, currencies: EUR
+???;US;356720;;# Foo Inc. (US-EIN-12-3456789) — 12 invoices, currencies: USD
+
+## Dział 2 — Usługi nabyte od nierezydentów (services acquired from non-residents)
+???;DE;18900;;# Hetzner Online GmbH (DE812871812) — 12 invoices, currencies: EUR
+???;IE;5500;;# Stripe Technology Europe Limited (IE6388047V) — 12 invoices, currencies: EUR
+???;US;9230;;# GitHub, Inc. (no VAT-ID) — 12 invoices, currencies: USD
