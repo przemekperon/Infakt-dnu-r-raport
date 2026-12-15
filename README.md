@@ -29,7 +29,7 @@ The tool **does not submit** anything to GUS — it produces a worksheet you fil
   - `api:invoices:read` — to read sales invoices,
   - `api:costs:read` — to read cost invoices
 
-The only runtime dependencies are the author's own Go modules: [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) (v1.0.0) and [`nbp-exchange-rates-golang`](https://github.com/przemekperon/nbp-exchange-rates-golang).
+The only runtime dependencies are the author's own Go modules: [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) (v1.0.1) and [`nbp-exchange-rates-golang`](https://github.com/przemekperon/nbp-exchange-rates-golang).
 
 ## Installation
 
