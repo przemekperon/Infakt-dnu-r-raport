@@ -29,7 +29,7 @@ The tool **does not submit** anything to GUS — it produces a worksheet you fil
   - `api:invoices:read` — to read sales invoices,
   - `api:costs:read` — to read cost invoices
 
-The only runtime dependencies are the author's own Go modules: [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) and [`nbp-exchange-rates-golang`](https://github.com/przemekperon/nbp-exchange-rates-golang).
+The only runtime dependencies are the author's own Go modules: [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) (v1.0.0) and [`nbp-exchange-rates-golang`](https://github.com/przemekperon/nbp-exchange-rates-golang).
 
 ## Installation
 
@@ -116,7 +116,7 @@ Things worth knowing:
 ## How it works
 
 - **Sales invoices** — pulled through [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) (paginated, 100 records per page). Filter: client country is non-empty and not `PL`; `client_business_activity_kind == "private_person"` and proformas (`kind == "proforma"`) are skipped. Direction: **DirectionDelivered** (Dział 1).
-- **Cost invoices** — pulled by direct HTTP calls to `GET /v3/documents/costs.json` (the SDK does not expose them yet). Foreign suppliers are detected by the **two-letter VAT-EU prefix** in `seller_tax_code` (e.g. `DE262851304` → DE, `IE6388047V` → IE, `EL...` → GR, `XI...` → GB). Suppliers with no prefix or a `PL` prefix are treated as Polish residents and skipped. Direction: **DirectionAcquired** (Dział 2). If the endpoint returns **HTTP 404, 401 or 403**, the tool logs a warning to `stderr` and continues with a sales-only report.
+- **Cost invoices** — pulled through the [`infakt-go-sdk`](https://github.com/przemekperon/infakt-go-sdk) `CostInvoices` service (`GET /v3/documents/costs.json`, paginated, 100 records per page). Foreign suppliers are detected by the **two-letter VAT-EU prefix** in `seller_tax_code` (e.g. `DE262851304` → DE, `IE6388047V` → IE, `EL...` → GR, `XI...` → GB). Suppliers with no prefix or a `PL` prefix are treated as Polish residents and skipped. Direction: **DirectionAcquired** (Dział 2). If the endpoint returns **HTTP 404, 401 or 403**, the tool logs a warning to `stderr` and continues with a sales-only report.
 - **NBP rates** — through [`nbp-exchange-rates-golang`](https://github.com/przemekperon/nbp-exchange-rates-golang) using **table A** (average rates) on the business day **preceding** the invoice issue date (D-1). If D-1 was a weekend, public holiday, or any non-publication day, the lookup walks back day by day for **up to 10 days**. PLN invoices skip NBP entirely and use a rate of `1.0`.
 - **Aggregation** — transactions are grouped by the tuple `(direction, counterparty name, VAT-ID, country)`. This guarantees one row per counterparty in the output, which makes it easier to assign a DNU-R service code by hand (the right code usually depends on the kind of service rather than the country).
 - **Rounding to whole PLN** — the PLN sum is rounded once per aggregate (`math.Round`), not per invoice.
@@ -125,7 +125,7 @@ Things worth knowing:
 ## Caveats
 
 - **DNU-R service codes are not auto-detected.** The data exposed by inFakt is not enough to map an invoice to a specific code from annex 1 part A — that is why the report uses `???` placeholders and groups results **per counterparty** rather than only per country.
-- **Cost-invoices endpoint may be inaccessible.** `/v3/documents/costs.json` is gated by the `api:costs:read` scope and is not exposed on every inFakt plan; on `404`, `401` or `403` the tool prints a warning and produces a **Dział 1-only** report. Other HTTP errors (e.g. 500) abort the run with a clear message.
+- **Cost-invoices endpoint may be inaccessible.** The cost-invoices listing is gated by the `api:costs:read` scope and is not exposed on every inFakt plan; on `404`, `401` or `403` the tool prints a warning and produces a **Dział 1-only** report. Other HTTP errors (e.g. 500) abort the run with a clear message.
 - **Reporting threshold: PLN 2,000,000 per year.** After the report is written, the tool prints to `stderr` totals for Dział 1 and Dział 2 plus a note on whether the threshold was crossed — useful when verifying whether DNU-R is actually mandatory in your case.
 - **The tool does not submit to GUS.** It only produces a worksheet that the user enters into the GUS reporting portal manually. Responsibility for the correctness of the submitted data is on the user.
 - **No persistence or caching.** Every run fetches fresh data from inFakt and NBP; there is no local database and no rate cache between runs.
@@ -141,7 +141,7 @@ golangci-lint run ./...
 
 The repository is wired up with GitHub Actions:
 
-- **CI** — `go-version` × `os` matrix (Ubuntu, macOS, Windows × Go 1.24, 1.25). Runs `go build`, `go test -race -cover`, `go vet`, and `golangci-lint`.
+- **CI** — `go-version` × `os` matrix (Ubuntu, Windows × Go 1.24, 1.25) plus a macOS cross-compile job. Runs `go build`, `go test -race -cover`, `go vet`, and `golangci-lint`.
 - **CodeQL** — static analysis for security findings.
 - **govulncheck** — checks Go module dependencies against the known-CVE database.
 

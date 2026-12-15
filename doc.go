@@ -2,11 +2,10 @@
 // report (annual statement of services exchanged with non-residents)
 // from inFakt sales/cost invoices and NBP reference exchange rates.
 //
-// The package is organised around four concerns:
+// The package is organized around four concerns:
 //
-//   - Fetching: pulling sales invoices through the inFakt SDK and cost
-//     invoices through a small built-in HTTP client (the SDK does not yet
-//     expose them).
+//   - Fetching: pulling sales invoices and cost invoices through the inFakt
+//     SDK.
 //   - Currency conversion: resolving each invoice's net amount into PLN by
 //     applying the NBP table A average rate from the business day preceding
 //     the invoice date.

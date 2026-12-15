@@ -1,4 +1,4 @@
-github.com/przemekperon/infakt-go-sdk v0.1.2-0.20260508150100-2cefcf2f5374 h1:dZfkUEtfkBW3XgEt4UvNwmquNIicBxEoCh8pKl8Krvw=
-github.com/przemekperon/infakt-go-sdk v0.1.2-0.20260508150100-2cefcf2f5374/go.mod h1:qel3GrcXOudJn91nV0h9u9MRQHOXA63UQgRgqt+dTUk=
+github.com/przemekperon/infakt-go-sdk v1.0.0 h1:kSHU6Jy/+eFa/NHfW3PWZgpBL0d9QBhDrtggZGqhl3o=
+github.com/przemekperon/infakt-go-sdk v1.0.0/go.mod h1:qel3GrcXOudJn91nV0h9u9MRQHOXA63UQgRgqt+dTUk=
 github.com/przemekperon/nbp-exchange-rates-golang v0.0.0-20260508133404-67bf54ee209f h1:+IP4DRV3530v1dDh3NxRdobxLhxjP6sDbuXfjZ7UuEk=
 github.com/przemekperon/nbp-exchange-rates-golang v0.0.0-20260508133404-67bf54ee209f/go.mod h1:7ngX+dOWJVjAyPBa2yV5F9TgV2sFHyeoHipMXm7MJOo=

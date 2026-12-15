@@ -17,9 +17,10 @@ import (
 	"sync"
 	"time"
 
-	dnureport "github.com/przemekperon/infakt-dnu-r-raport"
 	infakt "github.com/przemekperon/infakt-go-sdk"
 	nbp "github.com/przemekperon/nbp-exchange-rates-golang"
+
+	dnureport "github.com/przemekperon/infakt-dnu-r-raport"
 )
 
 const (

@@ -100,10 +100,10 @@ func TestIsValidCountryAndLookup(t *testing.T) {
 		t.Error("DE should be a known ISO-2 code")
 	}
 	if !IsValidCountry(" us ") {
-		t.Error("US with whitespace should be recognised")
+		t.Error("US with whitespace should be recognized")
 	}
 	if IsValidCountry("ZZ") {
-		t.Error("ZZ should not be recognised")
+		t.Error("ZZ should not be recognized")
 	}
 	if LookupCountryName("DE") != "Niemcy" {
 		t.Errorf("LookupCountryName(DE) = %q", LookupCountryName("DE"))
