@@ -26,7 +26,7 @@ const salesPageLimit = 100
 // Filtering rules (per DNU-R guidance):
 //   - empty or "PL" client country is skipped (residents — out of scope);
 //   - private_person clients are skipped (DNU-R excludes sales to private
-//     persons travelling abroad);
+//     persons traveling abroad);
 //   - proforma invoices are skipped (not booked).
 //
 // Currency conversion is NOT performed here; callers must populate
@@ -91,7 +91,7 @@ func salesInvoiceToTransaction(inv infakt.Invoice) (Transaction, bool, error) {
 	}
 
 	// Skip private_person clients — DNU-R excludes sales to private
-	// persons travelling abroad.
+	// persons traveling abroad.
 	if strings.EqualFold(inv.ClientBusinessActivityKind, "private_person") {
 		return Transaction{}, false, nil
 	}
