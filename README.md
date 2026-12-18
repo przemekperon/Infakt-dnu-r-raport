@@ -9,6 +9,11 @@ A Go CLI that turns foreign invoices stored in [inFakt](https://www.infakt.pl/) 
 
 ## What it is
 
+## Related projects
+
+- [infakt-go-sdk](https://github.com/przemekperon/infakt-go-sdk) - Go client for the inFakt API used by this tool.
+- [nbp-exchange-rates-golang](https://github.com/przemekperon/nbp-exchange-rates-golang) - Go client for NBP exchange rates used by this tool.
+
 DNU-R is the yearly GUS report on services exchanged with non-residents, mandatory for Polish businesses whose **deliveries** or **acquisitions** of services to/from non-residents exceed **PLN 2,000,000** per year.
 
 `infakt-dnu-r-raport`:
